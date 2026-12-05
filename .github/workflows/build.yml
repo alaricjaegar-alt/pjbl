@@ -10,11 +10,8 @@ jobs:
     - name: Checkout Repository
       uses: actions/checkout@v4
 
-    - name: Setup MinGW / Compiler
-      uses: egor-tukin/setup-mingw@v2
-
     - name: Compile C++ Code
-      run: g++ kasir.cpp -o kasir.exe
+      run: g++ -static kasir.cpp -o kasir.exe
 
     - name: Upload EXE File
       uses: actions/upload-artifact@v4
