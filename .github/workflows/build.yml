@@ -1,20 +1,21 @@
-name: Build C++ to EXE
+name: Build EXE
 
-on: [push]
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: windows-latest
-
     steps:
-    - name: Checkout Repository
-      uses: actions/checkout@v4
-
-    - name: Compile C++ Code
-      run: g++ -static kasir.cpp -o kasir.exe
-
-    - name: Upload EXE File
-      uses: actions/upload-artifact@v4
-      with:
-        name: aplikasi-kasir-exe
-        path: kasir.exe
+      - uses: actions/checkout@v4
+      
+      - name: Compile ke EXE
+        run: g++ main.cpp -o "La Maison Doree.exe"
+      
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: La Maison Doree-exe
+          path: "La Maison Doree.exe"
