@@ -1,0 +1,23 @@
+name: Build C++ to EXE
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Setup MinGW / Compiler
+      uses: egor-tukin/setup-mingw@v2
+
+    - name: Compile C++ Code
+      run: g++ kasir.cpp -o kasir.exe
+
+    - name: Upload EXE File
+      uses: actions/upload-artifact@v4
+      with:
+        name: aplikasi-kasir-exe
+        path: kasir.exe
