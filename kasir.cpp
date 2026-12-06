@@ -17,6 +17,7 @@ for (int i=0;i<4;i++) {
 cout<<"    "<<endl;
 cout<<"========================================="<<endl;
 
+
 int pilihan, total, jumlah, totalfix;
 char lagi;
 totalfix=0;
@@ -26,7 +27,7 @@ do {
     cout<<"Pilih menu(1-4)"<<endl;
     cin>>pilihan;
      if (pilihan == 0) {
-            break; // langsung keluar
+            break; 
         }
 
         cout << "Jumlah: ";
@@ -51,17 +52,14 @@ do {
 if(total >= 1000){
     cout<<"Pembelian di atas 1000K! Kamu dapat diskon 10%."<<endl;
     totalfix = total - (total * 0.10);
-    cout << "total pembayaran: " << totalfix << "K" << endl;
 }
 else if(total >= 500){
     cout<<"Pembelian di atas 500K! Kamu dapat diskon 5%."<<endl;
     totalfix = total - (total * 0.05);
-    cout << "total pembayaran: " << totalfix << "K" << endl;
 }
 else {
     cout<<"Tidak ada diskon yang tersedia dalam pembelian mu."<<endl;
     totalfix = total;
-    cout << "total pembayaran: " << totalfix << "K" << endl;
 }
 cout<<"Mencetak nota.."<<endl;
 cout<<"                    "<<endl;
@@ -83,7 +81,6 @@ cout << "Total bayar     : " << totalfix << "K" << endl;
 cout << "=========================================" << endl;
 cout << "                Bon appétit!          " << endl;
 cout << "=========================================" << endl;
-cout << "\nTekan Enter untuk keluar...";
-cin.ignore();
-cin.get();
+
+  return 0;
     }
