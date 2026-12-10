@@ -4,10 +4,11 @@ using namespace std;
 
 int main() {
 
-string makanan[4]={"Ratatouille Provençale","Bisque de homard","Soupe à l'oignon gratinée","Crème brûlée aux fruits rouge"};
+// Nama menu
+string makanan[4]={"Ratatouille Provencale","Bisque de homard","Soupe a l'oignon gratinee","Creme brulee aux fruits rouge"};
 int harga[4]={150,220,180,130};
 int pesanan[4]={0,0,0,0};
-cout<<"                    La Maison Doree Menu's"<<endl;
+cout<<"                    La Maison Doree Menu's (Halal foods)"<<endl;
 cout<<"   "<<endl;
   cout<<"==================Makanan================"<<endl;
   cout<<"  "<<endl;
@@ -18,17 +19,23 @@ cout<<"    "<<endl;
 cout<<"========================================="<<endl;
 
 
-int pilihan, total, jumlah, totalfix;
+int pilihan, total, jumlah;
+double totalfix;
 char lagi;
 totalfix=0;
 total= 0;
 do {
 
+  // pilih menu
     cout<<"Pilih menu(1-4)"<<endl;
     cin>>pilihan;
      if (pilihan == 0) {
             break; 
         }
+    if (pilihan > 4){
+        cout<<"Pilihan gaada."<<endl;
+        continue;
+    }
 
         cout << "Jumlah: ";
         cin >> jumlah;
@@ -38,18 +45,8 @@ do {
             pesanan[pilihan - 1] += jumlah;
             cout << "Menu yang di pilih : " << makanan[pilihan - 1] << endl;
         
-        } else {
-            cout << "Pilihan ga ada!" << endl;
-        }
-
-        cout << "Total sementara : " << total << "K" << endl;
-        cout << "Mau pesan lagi? (y/n): ";
-        cin >> lagi;
-
-     
-} while (lagi == 'y' || lagi == 'Y');
-
-if(total >= 1000){
+        } 
+  if(total >= 1000){
     cout<<"Pembelian di atas 1000K! Kamu dapat diskon 10%."<<endl;
     totalfix = total - (total * 0.10);
 }
@@ -58,14 +55,35 @@ else if(total >= 500){
     totalfix = total - (total * 0.05);
 }
 else {
-    cout<<"Tidak ada diskon yang tersedia dalam pembelian mu."<<endl;
+    cout<<"Tidak ada diskon yang tersedia dalam pembelian mu. tambah pembelian sebesar "<<500 - total<<" untuk mendapat minimal diskon 5%!"<<endl;
     totalfix = total;
 }
+// memesan ulang
+        cout << "Total sementara : " << total << "K" << endl;
+        
+     do {   
+        cout << "Mau pesan lagi? (y/n): ";
+        cin >> lagi;
+
+     
+ if (lagi != 'y' && lagi != 'Y' && lagi != 'n' && lagi != 'N') {
+        cout << "Pilih antara y/n!" << endl;
+    
+ }
+ } while (lagi != 'y' && lagi != 'Y' && lagi != 'n' && lagi != 'N');
+
+} while (lagi == 'y' || lagi == 'Y');
+// diskon
+
+
+  //nota
 cout<<"Mencetak nota.."<<endl;
 cout<<"                    "<<endl;
 cout<<"========================================="<<endl;
 cout<<"          La Maison Doore"<<endl;
 cout<<"_________________________________________"<<endl;
+
+  //jumlah pesanan yang di beli
 for (int i = 0; i < 4; i++) {
     if (pesanan[i] > 0) {
         cout << makanan[i] << endl;
@@ -73,7 +91,6 @@ for (int i = 0; i < 4; i++) {
              << pesanan[i] * harga[i] << "K" << endl;
     }
 }
-
 cout << "-----------------------------------------" << endl;
 cout << "Total pembelian : " << total << "K" << endl;
 cout << "Diskon          : " << total - totalfix << "K" << endl;
